@@ -1,20 +1,29 @@
-import { ReactNode } from 'react';
-import Navbar from './Navbar';
-import { ThemeProvider } from '../../context/ThemeContext';
+import { ReactNode } from "react";
+import { useLocation } from "react-router-dom";
+import Navbar from "./Navbar";
+import { ThemeProvider } from "../../context/ThemeContext";
 
 interface LayoutProps {
-  children: ReactNode;
+    children: ReactNode;
 }
 
 export default function Layout({ children }: LayoutProps) {
-  return (
-    <ThemeProvider>
-      <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors">
-        <Navbar />
-        <main className="max-w-8xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-          {children}
-        </main>
-      </div>
-    </ThemeProvider>
-  );
+    const { pathname } = useLocation();
+    const isHome = pathname === "/";
+
+    return (
+        <ThemeProvider>
+            <div
+                className={
+                    isHome
+                        ? "relative h-dvh overflow-hidden bg-[#F6F3EE] dark:bg-[#0B1020] transition-colors"
+                        : "min-h-screen bg-[#F6F3EE] dark:bg-[#0B1020] transition-colors"
+                }>
+                <Navbar overlay={isHome} />
+                <main className={isHome ? "h-dvh" : "max-w-6xl mx-auto px-4 sm:px-6 py-10"}>
+                    {children}
+                </main>
+            </div>
+        </ThemeProvider>
+    );
 }

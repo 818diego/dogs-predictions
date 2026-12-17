@@ -2,6 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+html,
+body,
+#root {
+    height: 100%;
+}
+
+html {
+    background-color: #f6f3ee;
+}
+
+html.dark {
+    background-color: #0b1020;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
+    .animate-float {
+        animation: none;
+    }
+}
+
 .loader {
     width: 55px;
     height: 55px;

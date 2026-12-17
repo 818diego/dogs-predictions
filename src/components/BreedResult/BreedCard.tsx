@@ -1,100 +1,97 @@
-import React from "react";
 import { DogBreed } from "../../types";
-import { CheckCircleIcon } from "@heroicons/react/24/solid";
 
 interface BreedCardProps {
     breed: DogBreed | null;
 }
 
-const BreedCard: React.FC<BreedCardProps> = ({ breed }) => {
+export default function BreedCard({ breed }: BreedCardProps) {
     if (!breed) {
         return (
-            <div className="text-red-500 text-center py-4">
+            <p className="text-center text-sm text-red-500 py-4">
                 Información de raza no disponible
-            </div>
+            </p>
         );
     }
 
     return (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden transition-colors max-w-4xl mx-auto my-8">
-            <div className="p-6">
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4 text-center">
-                    {breed.name}
-                </h2>
+        <article className="rounded-2xl bg-white/60 dark:bg-white/5 p-6 sm:p-8">
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#0B1020] dark:text-white">
+                {breed.name}
+            </h2>
 
-                <div className="space-y-6">
-                    <div>
-                        <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-                            Características
-                        </h3>
-                        <ul className="mt-2 space-y-1">
-                            {breed.characteristics.map((char, index) => (
-                                <li
-                                    key={index}
-                                    className="flex items-center text-gray-600 dark:text-gray-300">
-                                    <CheckCircleIcon className="h-5 w-5 text-green-500 dark:text-green-400 mr-2" />
-                                    {char}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+            <section className="mt-8">
+                <h3 className="text-[13px] tracking-wide text-gray-500 dark:text-gray-400 mb-3">
+                    Características
+                </h3>
+                <ul className="space-y-2">
+                    {breed.characteristics.map((char) => (
+                        <li
+                            key={char}
+                            className="flex items-start gap-2.5 text-sm text-gray-700 dark:text-gray-300">
+                            <span
+                                aria-hidden
+                                className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400"
+                            />
+                            {char}
+                        </li>
+                    ))}
+                </ul>
+            </section>
 
+            <section className="mt-8">
+                <h3 className="text-[13px] tracking-wide text-gray-500 dark:text-gray-400 mb-3">
+                    Cuidados
+                </h3>
+                <dl className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
                     <div>
-                        <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-                            Cuidados
-                        </h3>
-                        <div className="mt-2 space-y-2 text-gray-600 dark:text-gray-300">
-                            <p>
-                                <span className="font-medium dark:text-gray-200">
-                                    Aseo:
-                                </span>{" "}
-                                {breed.care.grooming}
-                            </p>
-                            <p>
-                                <span className="font-medium dark:text-gray-200">
-                                    Ejercicio:
-                                </span>{" "}
-                                {breed.care.exercise}
-                            </p>
-                            <p>
-                                <span className="font-medium dark:text-gray-200">
-                                    Entrenamiento:
-                                </span>{" "}
-                                {breed.care.training}
-                            </p>
-                        </div>
+                        <dt className="inline font-medium text-[#0B1020] dark:text-white">
+                            Aseo.{" "}
+                        </dt>
+                        <dd className="inline">{breed.care.grooming}</dd>
                     </div>
+                    <div>
+                        <dt className="inline font-medium text-[#0B1020] dark:text-white">
+                            Ejercicio.{" "}
+                        </dt>
+                        <dd className="inline">{breed.care.exercise}</dd>
+                    </div>
+                    <div>
+                        <dt className="inline font-medium text-[#0B1020] dark:text-white">
+                            Entrenamiento.{" "}
+                        </dt>
+                        <dd className="inline">{breed.care.training}</dd>
+                    </div>
+                </dl>
+            </section>
 
-                    <div>
-                        <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-                            Alimentación
-                        </h3>
-                        <div className="mt-2 space-y-2 text-gray-600 dark:text-gray-300">
-                            <ul className="list-disc list-inside">
-                                {breed.diet.recommendations.map(
-                                    (rec, index) => (
-                                        <li key={index}>{rec}</li>
-                                    )
-                                )}
-                            </ul>
-                            <p>
-                                <span className="font-medium dark:text-gray-200">
-                                    Frecuencia:
-                                </span>{" "}
-                                {breed.diet.frequency}
-                            </p>
-                            <p>
-                                <span className="font-medium dark:text-gray-200">
-                                    Porciones:
-                                </span>{" "}
-                                {breed.diet.portions}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <section className="mt-8">
+                <h3 className="text-[13px] tracking-wide text-gray-500 dark:text-gray-400 mb-3">
+                    Alimentación
+                </h3>
+                <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                    {breed.diet.recommendations.map((rec) => (
+                        <li key={rec} className="flex items-start gap-2.5">
+                            <span
+                                aria-hidden
+                                className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500"
+                            />
+                            {rec}
+                        </li>
+                    ))}
+                </ul>
+                <p className="mt-3 text-sm text-gray-700 dark:text-gray-300">
+                    <span className="font-medium text-[#0B1020] dark:text-white">
+                        Frecuencia.{" "}
+                    </span>
+                    {breed.diet.frequency}
+                </p>
+                <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">
+                    <span className="font-medium text-[#0B1020] dark:text-white">
+                        Porciones.{" "}
+                    </span>
+                    {breed.diet.portions}
+                </p>
+            </section>
+        </article>
     );
-};
-
-export default BreedCard;
+}

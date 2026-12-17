@@ -29,24 +29,24 @@ export default function DropZone({ onImageUpload, isLoading }: DropZoneProps) {
     return (
         <div
             {...getRootProps()}
-            className={`border-2 border-dashed rounded-lg p-12 text-center transition-all
+            className={`rounded-2xl border border-dashed p-12 sm:p-16 text-center transition-colors
         ${isLoading ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
         ${
             isDragActive
-                ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/30 dark:border-indigo-400"
-                : "border-gray-300 dark:border-gray-600 hover:border-indigo-400 dark:hover:border-indigo-400 dark:hover:bg-gray-800/50"
+                ? "border-cyan-400 bg-cyan-400/10"
+                : "border-black/15 dark:border-white/20 hover:border-cyan-400/80 dark:hover:border-cyan-400/70 bg-white/40 dark:bg-white/5"
         }`}>
             <input {...getInputProps()} />
-            <CloudArrowUpIcon className="mx-auto h-12 w-12 text-gray-400 dark:text-gray-500" />
-            <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
+            <CloudArrowUpIcon className="mx-auto h-10 w-10 text-gray-400 dark:text-gray-500" />
+            <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">
                 {isDragActive
-                    ? "Suelta la imagen aquí..."
+                    ? "Suelta la imagen aquí"
                     : isLoading
-                    ? "Procesando imagen..."
-                    : "Arrastra y suelta una imagen aquí, o haz clic para seleccionar"}
+                    ? "Cargando el modelo CNN…"
+                    : "Arrastra una foto o haz clic para elegir"}
             </p>
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                PNG, JPG, JPEG hasta 10MB
+            <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
+                PNG o JPG
             </p>
         </div>
     );

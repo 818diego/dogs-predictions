@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { breeds } from "../data/breeds";
 import BreedCard from "../components/BreedResult/BreedCard";
 import { DogBreed } from "../types";
@@ -21,40 +21,38 @@ export default function Search() {
     };
 
     return (
-        <div className="max-w-xl mx-auto p-4">
-            <h1 className="text-2xl font-bold text-center mb-2 dark:text-white">
-                Busca la raza de tu perro
+        <div className="max-w-2xl mx-auto">
+            <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-center text-[#0B1020] dark:text-white">
+                Buscar raza
             </h1>
-            <p className="text-center text-gray-600 dark:text-gray-300 mb-2">
-                Escribe el nombre de la raza y encuentra información al
-                instante.
+            <p className="mt-2 text-center text-sm sm:text-[15px] text-gray-500 dark:text-gray-400">
+                Escribe el nombre en inglés para ver características, cuidados y
+                alimentación.
             </p>
-            <p className="text-center text-gray-600 dark:text-gray-300 mb-6">
-                <span className="font-bold text-inherit">NOTA:</span> Debes
-                escribir la raza en inglés.
-            </p>
-            <div className="mb-6">
-                <input
-                    type="text"
-                    value={query}
-                    onChange={handleSearch}
-                    placeholder="Ejemplo: Labrador Retriever"
-                    className="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 transition duration-150"
-                />
+
+            <label className="sr-only" htmlFor="breed-search">
+                Buscar raza
+            </label>
+            <input
+                id="breed-search"
+                type="search"
+                value={query}
+                onChange={handleSearch}
+                placeholder="Labrador Retriever"
+                className="mt-8 w-full rounded-full border border-black/10 dark:border-white/15 bg-white/70 dark:bg-white/5 px-5 py-3 text-[#0B1020] dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/80 transition"
+            />
+
+            <div className="mt-10 space-y-6">
+                {results.length > 0
+                    ? results.map((breed) => (
+                          <BreedCard key={breed.id} breed={breed} />
+                      ))
+                    : query && (
+                          <p className="text-center text-sm text-gray-500 dark:text-gray-400">
+                              No hay razas con ese nombre.
+                          </p>
+                      )}
             </div>
-            {results.length > 0 ? (
-                <div className="space-y-4">
-                    {results.map((breed) => (
-                        <BreedCard key={breed.name} breed={breed} />
-                    ))}
-                </div>
-            ) : (
-                query && (
-                    <p className="text-center text-gray-600 dark:text-gray-300">
-                        No se encontraron resultados.
-                    </p>
-                )
-            )}
         </div>
     );
 }
