@@ -62,11 +62,15 @@ export default function Home() {
                 </Link>
 
                 <dl
-                    className="animate-fade-up mt-14 grid grid-cols-3 gap-6 sm:gap-12"
+                    className="animate-fade-up mt-14 flex max-w-3xl items-stretch justify-center divide-x divide-black/10 dark:divide-white/15"
                     style={{ animationDelay: "560ms" }}>
-                    <Stat value={`${breeds.length}+`} label="Razas de perros" />
-                    <Stat value="IA CNN" label="Red neuronal" />
-                    <Stat value="100%" label="En el navegador" />
+                    <Stat
+                        value={`${breeds.length}+`}
+                        label="Razas de perros"
+                    />
+                    <Stat value="IA CNN" label="Predicción en el navegador" />
+                    <Stat value="Ficha" label="Características de la raza" />
+                    <Stat value="Cuidados" label="Aseo, ejercicio y dieta" />
                 </dl>
             </div>
         </section>
@@ -75,11 +79,11 @@ export default function Home() {
 
 function Stat({ value, label }: { value: string; label: string }) {
     return (
-        <div className="text-center">
-            <dt className="font-serif text-xl sm:text-2xl font-medium text-[#0B1020] dark:text-white tracking-tight">
+        <div className="px-3 sm:px-8 py-1 text-center">
+            <dt className="font-serif text-base sm:text-xl font-medium text-[#0B1020] dark:text-white tracking-tight">
                 {value}
             </dt>
-            <dd className="mt-1 text-[11px] sm:text-xs tracking-wide text-gray-500 dark:text-gray-400">
+            <dd className="mt-1 text-[10px] sm:text-xs tracking-wide text-gray-500 dark:text-gray-400 leading-snug max-w-[9.5rem] mx-auto">
                 {label}
             </dd>
         </div>
